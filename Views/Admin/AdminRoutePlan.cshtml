@@ -1,0 +1,52 @@
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    Layout = "_Layout";
+}
+
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- SIDEBAR -->
+        <div class="col-md-2 sidebar p-0">
+            <div class="sidebar-header text-center py-4">
+                <h5>Route Plan</h5>
+            </div>
+
+            <div class="list-group list-group-flush">
+                <a asp-controller="Admin" asp-action="AdminCustomers"
+                   class="list-group-item list-group-item-action">
+                    👤 Customers
+                </a>
+
+                <a asp-controller="Admin" asp-action="AdminVehicles"
+                   class="list-group-item list-group-item-action">
+                    🚚 Vehicles
+                </a>
+
+                <a asp-controller="Admin" asp-action="AdminCargos"
+                   class="list-group-item list-group-item-action">
+                    📦 Cargos
+                </a>
+
+                <a asp-controller="Admin" asp-action="AdminStations"
+                   class="list-group-item list-group-item-action">
+                    📍 Stations
+                </a>
+                
+                <a asp-controller="Admin" asp-action="AdminRoutePlan"
+                   class="list-group-item list-group-item-action">
+                    🗺️ Route Plan
+                </a>
+            </div>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="col-md-10 content-area p-4">
+            <h2>Plan the routes for all the cargos</h2>
+            <a class="btn btn-primary w-100" asp-controller="Admin" asp-action="RoutePlan">
+                Create the route plans
+            </a>
+        </div>
+
+    </div>
+</div>

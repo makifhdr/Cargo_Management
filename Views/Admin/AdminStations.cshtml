@@ -1,0 +1,85 @@
+﻿@using Cargo_Management.Data
+@model List<Station>
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    Layout = "_Layout";
+}
+
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- SIDEBAR -->
+        <div class="col-md-2 sidebar p-0">
+            <div class="sidebar-header text-center py-4">
+                <h5>Stations</h5>
+            </div>
+
+            <div class="list-group list-group-flush">
+                <a asp-controller="Admin" asp-action="AdminCustomers"
+                   class="list-group-item list-group-item-action">
+                    👤 Customers
+                </a>
+
+                <a asp-controller="Admin" asp-action="AdminVehicles"
+                   class="list-group-item list-group-item-action">
+                    🚚 Vehicles
+                </a>
+
+                <a asp-controller="Admin" asp-action="AdminCargos"
+                   class="list-group-item list-group-item-action">
+                    📦 Cargos
+                </a>
+
+                <a asp-controller="Admin" asp-action="AdminStations"
+                   class="list-group-item list-group-item-action">
+                    📍 Stations
+                </a>
+                
+                <a asp-controller="Admin" asp-action="AdminRoutePlan"
+                   class="list-group-item list-group-item-action">
+                    🗺️ Route Plan
+                </a>
+            </div>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="col-md-10 content-area p-4">
+            @if (!Model.Any())
+            {
+                <div class="alert alert-info">
+                    There is no station on the database.
+                </div>
+            }
+            else
+            {
+                <table class="table table-hover align-middle">
+                    <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Name</th>
+                        <th>Latitude</th>
+                        <th>Longitude</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @inject ApplicationDbContext _db;
+                    @foreach (var station in Model)
+                    {
+                    <tr>
+                            <td>@station.Id</td>
+                            <td>@station.Name</td>
+                            <td>@station.Latitude</td>
+                            <td>@station.Longitude</td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>               
+            }
+            <a class="btn btn-primary w-100" asp-controller="Admin" asp-action="CreateStation">
+                Create new Station
+            </a>
+        </div>
+
+    </div>
+</div>

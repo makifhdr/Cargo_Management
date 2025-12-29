@@ -1,0 +1,90 @@
+﻿@using Cargo_Management.Data
+@model List<Cargo>
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    Layout = "_Layout";
+}
+
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- SIDEBAR -->
+        <div class="col-md-2 sidebar p-0">
+            <div class="sidebar-header text-center py-4">
+                <h5>Cargos</h5>
+            </div>
+
+            <div class="list-group list-group-flush">
+                <a asp-controller="Admin" asp-action="AdminCustomers"
+                   class="list-group-item list-group-item-action">
+                    👤 Customers
+                </a>
+
+                <a asp-controller="Admin" asp-action="AdminVehicles"
+                   class="list-group-item list-group-item-action">
+                    🚚 Vehicles
+                </a>
+
+                <a asp-controller="Admin" asp-action="AdminCargos"
+                   class="list-group-item list-group-item-action">
+                    📦 Cargos
+                </a>
+
+                <a asp-controller="Admin" asp-action="AdminStations"
+                   class="list-group-item list-group-item-action">
+                    📍 Stations
+                </a>
+                
+                <a asp-controller="Admin" asp-action="AdminRoutePlan"
+                   class="list-group-item list-group-item-action">
+                    🗺️ Route Plan
+                </a>
+            </div>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="col-md-10 content-area p-4">
+            @if (!Model.Any())
+            {
+                <div class="alert alert-info">
+                    There is no cargo on the database.
+                </div>
+            }
+            else
+            {
+                            <table class="table table-hover align-middle">
+                                <thead>
+                                <tr>
+                                    <th>Id</th>
+                                    <th>Name</th>
+                                    <th>Customer</th>
+                                    <th>Weight</th>
+                                    <th>Number of Packages</th>
+                                    <th>Starting Station</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                @inject ApplicationDbContext _db;
+                                @foreach (var cargo in Model)
+                                {
+                                    var stationName = _db.Stations.Where(x => x.Id == cargo.StationId)
+                                        .Select(x => x.Name).FirstOrDefault();
+                                    var userName = _db.Users.Where(x => x.Id == cargo.UserId)
+                                        .Select(x => x.UserName).FirstOrDefault();
+                                    <tr>
+                                        <td>@cargo.Id</td>
+                                        <td>@cargo.CargoName</td>
+                                        <td>@userName</td>
+                                        <td>@cargo.Weight</td>
+                                        <td>@cargo.NumberOf</td>
+                                        <td>@stationName</td>
+                                    </tr>
+                                }
+                                </tbody>
+                            </table>
+            }
+        </div>
+
+    </div>
+</div>

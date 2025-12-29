@@ -1,0 +1,153 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #484848;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+  background-color: #121212;
+  color: #e0e0e0;
+}
+.navbar {
+  background-color: #1f1f1f !important;
+}
+
+.navbar-brand,
+.nav-link {
+  color: #ffffff !important;
+}
+
+.nav-link:hover {
+  color: #4da3ff !important;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+/* ===== ADMIN SIDEBAR ===== */
+
+.sidebar {
+  min-height: 100vh;
+  background-color: #282828;
+  border-right: 1px solid gray;
+}
+
+.sidebar-header {
+  color: #f8fafc;
+  border-bottom: 1px solid gray;
+}
+
+.sidebar .list-group-item {
+  background-color: transparent;
+  color: #e5e7eb;
+  border: none;
+  padding: 15px 20px;
+  font-weight: 500;
+}
+
+.sidebar .list-group-item:hover {
+  background-color: #393939;
+  color: white;
+}
+
+.sidebar .list-group-item.active {
+  background-color: #484848;
+  color: #38bdf8;
+}
+
+/* CONTENT */
+.content-area {
+  background-color: #282828;
+  color: #e5e7eb;
+  min-height: 100vh;
+}
+
+.content-area .table thead th, .content-area .table tbody td {
+  background-color: #484848;
+  color: white;
+  border: none;
+}
+
+.btn-primary{
+  background-color: #121212;
+  border-color: #e5e7eb;
+}
+
+.btn-primary:hover{
+  background-color: #1a1d20;
+  border-color: #e5e7eb;
+}
+
+.btn:focus, .btn:active, .btn.active {
+  background-color: #484848 !important;
+  border-color: #e5e7eb !important;
+}
+
+.btn:focus{
+  box-shadow: none;
+}
+
+/* ========== INPUTS ========== */
+.form-control {
+  background-color: #121212;
+  color: #f8fafc;
+  border: 1px solid gray;
+  border-radius: 8px;
+}
+
+.form-control:focus {
+  background-color: #282828;
+  color: #f8fafc;
+  border: 1px solid gray;
+  border-radius: 8px;
+  box-shadow: #202020 0.15rem 0.15rem 0.25rem;
+}
+
+/* Placeholder */
+.form-control::placeholder {
+  color: darkgrey;
+}
+
+.form-select {
+  background-color: #121212;
+  color: #f8fafc;
+  border: 1px solid gray;
+  border-radius: 8px;
+}
+
+.form-select:focus {
+  background-color: #282828;
+  color: #f8fafc;
+  border: 1px solid gray;
+  border-radius: 8px;
+  box-shadow: #202020 0.15rem 0.15rem 0.25rem;
+}
+
+input:-webkit-autofill {
+  -webkit-text-fill-color: white !important;
+  box-shadow: 0 0 0 1000px #282828 inset !important;
+}
+
+.btn {
+  align-self: center;
+}

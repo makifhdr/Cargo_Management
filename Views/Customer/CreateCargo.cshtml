@@ -1,0 +1,35 @@
+﻿@using Cargo_Management.Data
+@inject ApplicationDbContext _db
+@{
+    Layout = "_Layout";
+    var stations = _db.Stations.ToList();
+    int.TryParse(User.Claims.Where(x => x.Type == "UserId").
+        Select(x => x.Value).FirstOrDefault(), out var userId);
+}
+
+<title>Create Cargo</title>
+<div class="w-25 mx-auto">
+    <h3 class="text-center mb-3">Create Cargo</h3>
+
+    <form method="post">
+        <input class="form-control mb-3" name="cargoName" placeholder="Name" required>
+        <input class="form-control mb-3" name="weight" placeholder="Weight (kg)" required>
+        <input class="form-control mb-3" name="numberOf" placeholder="Number of Packages" required/>
+        <input name="userId" value="@userId" hidden="hidden"/>
+        <b class="text-center mb-3">Select Station</b>
+        <select name="startingStationId" class="form-select">
+
+            @foreach (var station in stations)
+            {
+                if (station.Id != 3)
+                {
+                    <option value="@station.Id">@station.Name</option>
+                }
+            }
+        </select>
+
+        <button class="btn btn-success">Create Cargo</button>
+
+        <p class="text-danger mt-3">@ViewBag.Error</p>
+    </form>
+</div>

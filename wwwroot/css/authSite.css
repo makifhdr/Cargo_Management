@@ -1,0 +1,90 @@
+﻿html, body {
+    height: 100%;
+}
+
+body {
+    background: linear-gradient(135deg, gray, black);
+    color: #e5e7eb;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ========== CARD (LOGIN / REGISTER) ========== */
+.card {
+    background-color: #121212;
+    border-radius: 12px;
+    color: #e5e7eb;
+}
+
+/* Card header text */
+.card h3 {
+    color: #f8fafc;
+    font-weight: 600;
+}
+
+.card button{
+    background-color: #121212;
+    border-color: #e5e7eb;
+}
+
+.card button:hover{
+    background-color: #1a1d20;
+    border-color: #e5e7eb;
+}
+
+.card .btn-primary:active {
+    background-color: #484848;
+    border-color: #e5e7eb;
+}
+
+.card p a{
+    color: #e5e7eb;
+    text-decoration: none;
+}
+
+.card p a:hover{
+    color: #e5e7eb;
+    text-decoration: underline;
+}
+
+/* ========== INPUTS ========== */
+.form-control {
+    background-color: #121212;
+    color: #f8fafc;
+    border: 1px solid gray;
+    border-radius: 8px;
+}
+
+.form-control:focus {
+    background-color: #282828;
+    color: #f8fafc;
+    border: 1px solid gray;
+    border-radius: 8px;
+    box-shadow: #202020 0.15rem 0.15rem 0.25rem;
+}
+
+/* Placeholder */
+.form-control::placeholder {
+    color: darkgrey;
+}
+
+/* Autofill fix (Chrome) */
+input:-webkit-autofill {
+    -webkit-text-fill-color: white !important;
+    box-shadow: 0 0 0 1000px #282828 inset !important;
+}
+
+/* ========== ERROR TEXT ========== */
+.text-danger {
+    color: #ff0000 !important;
+}
+
+/* ========== CENTER CONTAINER FIX ========== */
+.container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+/* ========== SHADOW (SMOOTH) ========== */
+.shadow {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6) !important;
+}

@@ -1,0 +1,86 @@
+﻿@using Cargo_Management.Models.RouteModels
+@using Cargo_Management.Services
+@model List<Cargo_Management.Models.RouteModels.VehiclePathResult>
+@{
+    Layout = "_Layout";
+    var kouLocation = new Location
+    {
+        Latitude = 40.82202868603779,
+        Longitude =  29.921260623058167
+    };
+    
+    //Araç içindeki kargoys sahip kullanıcılar yazılmalı
+}
+<div class="w-100">
+    
+<table class="table table-dark table-hover align-middle align-items-stretch">
+    <thead>
+    <tr>
+        <th>Vehicle Id</th>
+        <th>Cargo Numbers</th>
+        <th>Total Distance</th>
+        <th>Stations</th>
+        <th>Total Weight</th>
+        <th>Cargo Names</th>
+        <th>Cost</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    @inject RoadRoutingService _route
+    @foreach (var vehiclePathResult in Model)
+    {
+        var stationString = "";
+        foreach (var station in vehiclePathResult.stations)
+        {
+            stationString += station.Name;
+            if (station != vehiclePathResult.stations.Last())
+            {
+                stationString += ", ";
+            }
+        }
+        
+        var cargoNameString = "";
+        foreach (var cargo in vehiclePathResult.vehicle.Cargos)
+        {
+            cargoNameString += cargo.CargoName;
+            if (cargo != vehiclePathResult.vehicle.Cargos.Last())
+            {
+                cargoNameString += ", ";
+            }
+        }
+
+        var totalDistance = 0.0;
+        if (vehiclePathResult.stations.Count > 1)
+        {
+            for (int i = 0; i < vehiclePathResult.stations.Count - 1; i++)
+            {
+                totalDistance += _route.GetRoadDistanceKmAsync(
+                    vehiclePathResult.stations[i].Latitude, vehiclePathResult.stations[i].Longitude,
+                    vehiclePathResult.stations[i+1].Latitude, vehiclePathResult.stations[i+1].Longitude).Result;
+            }
+        }
+        
+        Console.WriteLine($"Route2 Id: {vehiclePathResult.routeId}");
+        
+        var cost = @vehiclePathResult.vehicle.RentalCost +  totalDistance;
+        <tr>
+            <td>@vehiclePathResult.vehicle.Id</td>
+            <td>@vehiclePathResult.vehicle.Cargos.Count</td>
+            <td>@totalDistance km</td>
+            <td>@stationString</td>
+            <td>@vehiclePathResult.totalWeight kg</td>
+            <td>@cargoNameString</td>
+            <td>@cost</td>
+            <td>
+                <form asp-controller="Admin" asp-action="RouteDetails" method="get">
+                    <input type="hidden" name="routeId" value="@vehiclePathResult.routeId" />
+                    <button class="btn btn-secondary">View the path on the map</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+</div>

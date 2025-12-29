@@ -1,0 +1,64 @@
+﻿@using Cargo_Management.Data
+@model List<(Cargo cargo, int routeId)>
+
+@{
+    ViewData["Title"] = "My Cargos";
+    Layout = "_Layout";
+}
+
+<h2 class="mb-4">My Cargos</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        You have not created any cargos yet.
+    </div>
+}
+else
+{
+    
+            <table class="table table-dark table-hover align-middle">
+                <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Name</th>
+                    <th>Weight</th>
+                    <th>Number of Packages</th>
+                    <th>Starting Station</th>
+                </tr>
+                </thead>
+                <tbody>
+                @inject ApplicationDbContext _db;
+                @foreach (var tuple in Model)
+                {
+                    var startingStation = _db.Stations.Where(x => x.Id == tuple.cargo.StationId).
+                        Select(x => x.Name).FirstOrDefault();
+                    
+                    <tr>
+                        <td>@tuple.cargo.Id</td>
+                        <td>@tuple.cargo.CargoName</td>
+                        <td>@tuple.cargo.Weight</td>
+                        <td>@tuple.cargo.NumberOf</td>
+                        <td>@startingStation</td>
+                        @if (tuple.routeId != 0)
+                        {
+                            <td>
+                                <form asp-controller="Customer" asp-action="RouteDetails" method="get">
+                                    <input type="hidden" name="routeId" value="@tuple.routeId" />
+                                    <button class="btn btn-secondary">View the path on the map</button>
+                                </form>
+                            </td>
+                        }
+                        else
+                        {
+                            <td>The admin didn't plan this cargos route yet.</td>
+                        }
+                    </tr>
+                }
+                </tbody>
+            </table>
+}
+
+<a class="btn btn-primary w-100" asp-controller="Customer" asp-action="CreateCargo">
+    Create new Cargo
+</a>

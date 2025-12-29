@@ -1,0 +1,51 @@
+﻿@model List<Station>
+
+<div id="map" style="height:550px"></div>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+    const stations = @Html.Raw(
+                         System.Text.Json.JsonSerializer.Serialize(
+                             Model.Select(s => new {
+                                 lat = s.Latitude,
+                                 lon = s.Longitude,
+                                 name = s.Name
+                             })
+                         )
+                     );
+    const coords = stations
+        .map(s => `${s.lon},${s.lat}`)
+        .join(";");
+    
+    fetch(`https://router.project-osrm.org/route/v1/driving/${coords}?overview=full&geometries=geojson`)
+        .then(res => res.json())
+        .then(data => {
+            const routeCoords = data.routes[0].geometry.coordinates;
+            drawRoute(routeCoords);
+        });
+
+    const map = L.map('map').setView(
+        [stations[0].lat, stations[0].lon], 12
+    );
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png')
+        .addTo(map);
+
+    // Markerlar
+    stations.forEach(s => {
+        L.marker([s.lat, s.lon])
+            .addTo(map)
+            .bindPopup(s.name);
+    });
+
+    // Polyline
+    function drawRoute(coords) {
+        const latlngs = coords.map(c => [c[1], c[0]]);
+        L.polyline(latlngs, {
+            color: 'blue',
+            weight: 5
+        }).addTo(map);
+    }
+</script>
